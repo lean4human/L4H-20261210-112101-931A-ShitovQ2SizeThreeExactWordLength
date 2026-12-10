@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a set $S\\subseteq M_3(\\mathbb C)$ and a positive integer $k$, put\n\n$$W_k(S)=\\operatorname{span}_{\\mathbb C}\\{A_1\\cdots A_k:A_1,\\ldots,A_k\\in S\\}.$$",
+      "id": "exact-word-span",
+      "lean_fragment": "def shitovSizeThreeExactWordSpan (S : Set (Matrix (Fin 3) (Fin 3) ℂ)) (k : ℕ) :\n    Submodule ℂ (Matrix (Fin 3) (Fin 3) ℂ) :=\n  Submodule.span ℂ (Set.range fun f : Fin k → S =>\n    (List.ofFn fun i => (f i : Matrix (Fin 3) (Fin 3) ℂ)).prod)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$S$ is any set of complex $3\\times 3$ matrices. The factors are ordered, may repeat, and each product has exactly the specified number of factors.",
+      "id": "admissible-families",
+      "lean_fragment": "def shitovSizeThreeExactWordSpan (S : Set (Matrix (Fin 3) (Fin 3) ℂ)) (k : ℕ) :\n    Submodule ℂ (Matrix (Fin 3) (Fin 3) ℂ) :=\n  Submodule.span ℂ (Set.range fun f : Fin k → S =>\n    (List.ofFn fun i => (f i : Matrix (Fin 3) (Fin 3) ℂ)).prod)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if $W_m(S)=M_3(\\mathbb C)$ for some positive integer $m$",
+      "id": "eventual-fullness",
+      "lean_fragment": "(∃ m : ℕ, 0 < m ∧ shitovSizeThreeExactWordSpan S m = ⊤)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $w(3)=7$? This requires that length $7$ work for every such $S$",
+      "id": "universal-seven",
+      "lean_fragment": "IsLeast {k : ℕ | 0 < k ∧ ∀ S : Set (Matrix (Fin 3) (Fin 3) ℂ),\n    (∃ m : ℕ, 0 < m ∧ shitovSizeThreeExactWordSpan S m = ⊤) →\n      shitovSizeThreeExactWordSpan S k = ⊤} 7",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that each positive length below $7$ fail for at least one such $S$.",
+      "id": "sharpness",
+      "lean_fragment": "IsLeast {k : ℕ | 0 < k ∧ ∀ S : Set (Matrix (Fin 3) (Fin 3) ℂ),\n    (∃ m : ℕ, 0 < m ∧ shitovSizeThreeExactWordSpan S m = ⊤) →\n      shitovSizeThreeExactWordSpan S k = ⊤} 7",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2a6a56b5d86ef0a1d2ed163a4ba522b313d08f0b",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes n = 3 in Question 2 and tests seven as its least positive universal length. It formalizes full exact span at seven for all eligible sets and failure at every smaller positive length for some eligible set.",
+      "credit": "Yaroslav Shitov posed Question 2, cites the Sanz–Pérez-García–Wolf–Cirac lower bound, and proves the upper bound in Theorem 3. The archive credits Yu v1 for the size-three lower bound seven and cites the fixed TrureTuring theorem for the complete size-three result.",
+      "motivation": "The exact universal length measures the worst-case injectivity length for sets of complex three-by-three matrices whose exact words span the algebra at some positive length.",
+      "statement": "For a set $S\\subseteq M_3(\\mathbb C)$ and a positive integer $k$, put\n\n$$W_k(S)=\\operatorname{span}_{\\mathbb C}\\{A_1\\cdots A_k:A_1,\\ldots,A_k\\in S\\}.$$\n\nWhat is the least positive integer $w(3)$ such that for every $S\\subseteq M_3(\\mathbb C)$, if $W_m(S)=M_3(\\mathbb C)$ for some positive integer $m$, then $W_{w(3)}(S)=M_3(\\mathbb C)$?\n\nIs $w(3)=7$? This requires that length $7$ work for every such $S$ and that each positive length below $7$ fail for at least one such $S$.",
+      "title": "Shitov’s Question 2 on the least exact word length in size three"
+    },
+    "zh": {
+      "contribution": "本题把 Shitov 问题 2 特化到三阶，检验七是否为最小的统一正词长。目标要求每个合格集合在七处满张成，并要求小于七的每个正词长都至少对一个合格集合失效。",
+      "credit": "Yaroslav Shitov 提出问题 2。预印本引用 Sanz、Pérez-García、Wolf 和 Cirac 的下界，并在定理 3 证明上界。档案将下界七的见证归于 Yu v1，并引用固定 TrureTuring 定理给出三阶完整解答。",
+      "motivation": "统一的精确词长衡量复三阶矩阵集合的最坏注入长度，所讨论的集合须在某个正词长处满张成。原文给出三阶范围六至十一。",
+      "statement": "对集合 $S\\subseteq M_3(\\mathbb C)$ 及正整数 $k$，记\n\n$$W_k(S)=\\operatorname{span}_{\\mathbb C}\\{A_1\\cdots A_k:A_1,\\ldots,A_k\\in S\\}$$\n\n求最小的正整数 $w(3)$，使得对每个 $S\\subseteq M_3(\\mathbb C)$，若存在正整数 $m$ 使 $W_m(S)=M_3(\\mathbb C)$，则 $W_{w(3)}(S)=M_3(\\mathbb C)$。\n\n是否有 $w(3)=7$？这要求长度 $7$ 对每个满足上述条件的 $S$ 都成立，并且每个小于 $7$ 的正长度都至少对一个这样的 $S$ 失效。",
+      "title": "Shitov 问题 2 的三阶情形：最小精确词长"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-112101-931A-ShitovQ2SizeThreeExactWordLength",
+  "review_scope": {
+    "boundary_cases": "The empty set fails the positive witness condition. At zero the identity span cannot cover the nine-dimensional algebra. Sharpness concerns positive lengths one through six.",
+    "correspondence": {
+      "conclusion": "Seven belongs to the set of positive lengths satisfying the stated universal implication, and every member of that set is at least seven.",
+      "correspondence": "Equality to the top submodule expresses full span. Natural positivity, nested quantification, the implication, and IsLeast express the entire frozen proposition.",
+      "definitions": "W_k(S) is the complex linear span of all ordered exact k-factor products from S. Lean indexes choices with Fin k → S and uses List.ofFn and List.prod.",
+      "hypotheses": "For each subset S of the complex three-by-three matrix algebra the antecedent requires existence of a positive natural m whose exact word span is full.",
+      "reviewer": "site-review-l7mNTfSHeDb_LaC9nodfVa_CT5AtcqlO3kj4sJV7p9A",
+      "scope": "The reviewed proposition is the complex size-three specialization of Question 2 with proposed value seven. The preprint leaves that exact value open and provides bounds six and eleven.",
+      "source_statement": "Shitov viXra:2308.0028v1, Section 1, PDF and printed page 1, Remark 1 and Question 2, with n fixed at three."
+    },
+    "dependencies": "The frozen target depends on Mathlib. The separate proof candidate pins TrureTuring and cites ShitovSizeThree.result for the complete proposition after unfolding the target and both span definitions.",
+    "domains": "The coefficient field is ℂ, both matrix index types are Fin 3, and S ranges over all subsets. Tested lengths and witness lengths are positive natural numbers.",
+    "nonvacuity": "The full matrix algebra spans at length one. The archived size-three sharpness example satisfies the eligibility condition through its full seventh span.",
+    "preparer": "site-publication-2a6a56b5d86ef0a1d2ed163a4ba522b313d08f0b",
+    "reviewer": "site-review-l7mNTfSHeDb_LaC9nodfVa_CT5AtcqlO3kj4sJV7p9A",
+    "source_sha256": "5a1d05710e3e0303aa49c16e67578b688b4f31b58c91c8d6a12fc632a2ac1a84",
+    "target_digest": "7dabb140b6b5e4d202b84f7359326202f9c0a71311301f6ba1c2b9311d1ee74e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yaroslav Shitov"
+    ],
+    "locator": "§1, PDF and printed p. 1, Remark 1 and Question 2, specialized to n = 3.",
+    "path": "README.md",
+    "prior_credit": "Yaroslav Shitov formulated Question 2. In size three, his Theorem 3 gives the upper bound 11 and the Sanz–Pérez-García–Wolf–Cirac lower bound in (1.1) gives 6. Yu supplies the size-three lower bound 7. The cited TrureTuring theorem establishes the universal upper bound 7 and formalizes sharpness using Yu’s witness.",
+    "revision": "2a6a56b5d86ef0a1d2ed163a4ba522b313d08f0b",
+    "sha256": "5a1d05710e3e0303aa49c16e67578b688b4f31b58c91c8d6a12fc632a2ac1a84"
+  },
+  "source_digest": "5a1d05710e3e0303aa49c16e67578b688b4f31b58c91c8d6a12fc632a2ac1a84",
+  "sources": {
+    "README.md": {
+      "sha256": "5a1d05710e3e0303aa49c16e67578b688b4f31b58c91c8d6a12fc632a2ac1a84"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The complex span of the ordered products of exactly `k` matrices from `S`. -/\ndef shitovSizeThreeExactWordSpan (S : Set (Matrix (Fin 3) (Fin 3) ℂ)) (k : ℕ) :\n    Submodule ℂ (Matrix (Fin 3) (Fin 3) ℂ) :=\n  Submodule.span ℂ (Set.range fun f : Fin k → S =>\n    (List.ofFn fun i => (f i : Matrix (Fin 3) (Fin 3) ℂ)).prod)\n\n/-- Shitov's Question 2 in size three, with both universality and sharpness. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast {k : ℕ | 0 < k ∧ ∀ S : Set (Matrix (Fin 3) (Fin 3) ℂ),\n    (∃ m : ℕ, 0 < m ∧ shitovSizeThreeExactWordSpan S m = ⊤) →\n      shitovSizeThreeExactWordSpan S k = ⊤} 7\n",
+    "state": "preparing",
+    "target_digest": "7dabb140b6b5e4d202b84f7359326202f9c0a71311301f6ba1c2b9311d1ee74e"
+  },
+  "target_id": "proposition"
+}
