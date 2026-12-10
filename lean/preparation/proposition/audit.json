@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each product has exactly k factors. For k = 0 the empty product gives the identity, and the theorem uses positive lengths.",
+      "clause": "exact-word-span",
+      "conclusion": "The displayed W_k(S) is the span of S^k from Remark 1. Equality to the top submodule expresses equality to the full matrix algebra.",
+      "definitions": "A map Fin k → S lists the choices, List.ofFn respects the index order, and List.prod forms their ordered product. Submodule.span ℂ takes the complex linear span of the product range.",
+      "dependencies": "The definition unfolds using Mathlib matrices, lists, sets and submodules within the frozen Target.lean.",
+      "hypotheses": "Both index types are Fin 3 and the entries are complex. Each chosen factor has its membership in S certified by the subtype.",
+      "nonvacuity": "For S equal to the entire matrix algebra, all matrices occur at length one and the span is full.",
+      "quantifiers": "For each choice of S and k, a factor from S is chosen independently at each of the k ordered positions.",
+      "scope_and_credit": "Remark 1 on page 1 gives the product and span notation. The display rewrites it in the complex size-three case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty S has no positive-length products and fails eventual fullness. Sets of singular matrices remain in the quantified domain.",
+      "clause": "admissible-families",
+      "conclusion": "The stated assumptions produce precisely the ordered product range in the Lean definition, including repeated choices.",
+      "definitions": "The Set of matrices determines allowed factors. Fin k fixes the ordered positions and the exact factor count.",
+      "dependencies": "The subtype S enforces membership. Using a finite basis of the span in Sections 3–4 of the paper is a reduction of the proof.",
+      "hypotheses": "Each factor must belong to S. The eligibility condition of full span at some positive length is checked separately.",
+      "nonvacuity": "The entire matrix algebra belongs to the domain and satisfies eventual fullness at length one.",
+      "quantifiers": "The universal binder ranges over all subsets S. The factor choices from a fixed S may repeat at different positions.",
+      "scope_and_credit": "Remark 1 and Question 2 specify subsets of the matrix algebra. The frozen assumptions explain the product convention in size three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The span at zero of the empty word is at most one-dimensional, while the full complex matrix algebra has dimension nine.",
+      "clause": "eventual-fullness",
+      "conclusion": "Existence of the local witness is the premise for demanding exact full span at the universally chosen candidate length.",
+      "definitions": "W_m(S) is the complex span at one exact length, and equality to the top submodule gives full span.",
+      "dependencies": "The witness only uses the reviewed exact span, natural positivity, and the Mathlib top submodule.",
+      "hypotheses": "The antecedent requires a positive m with full span at that exact length, as in the conditional premise of Question 2.",
+      "nonvacuity": "Taking all matrices for S gives an eligible set with witness m = 1. Empty S fails the condition.",
+      "quantifiers": "For each S the natural-number witness m can depend on S and is local to the antecedent of the implication.",
+      "scope_and_credit": "Question 2 gives eventual full span as the premise. The frozen statement renames the witness m and fixes n = 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The consequent takes products of exactly seven factors. The universal binder includes eligible families with no invertible member.",
+      "clause": "universal-seven",
+      "conclusion": "The membership half of IsLeast asserts positivity of seven and full exact span at seven for every eligible S.",
+      "definitions": "The set under IsLeast consists of positive natural lengths such that every eligible complex three-by-three matrix set has full exact span at that length.",
+      "dependencies": "Unfolding the word span and IsLeast identifies the universality clause. The fixed upstream theorem proves the entire proposition.",
+      "hypotheses": "The antecedent of the implication requires exact full span at some positive length. The same arbitrary S is used in its antecedent and consequent.",
+      "nonvacuity": "Eligibility is attained by the whole matrix algebra at length one, so universality at seven has substantive instances.",
+      "quantifiers": "A single candidate length seven is fixed for all S, with the positive eventual witness chosen separately for each S.",
+      "scope_and_credit": "Shitov posed the universal minimum question. Equation (1.1) and Theorem 3 give bounds six and eleven in size three. Seven is the candidate in the frozen specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smaller positive lengths are one through six. The positivity conjunct excludes zero from this obligation.",
+      "clause": "sharpness",
+      "conclusion": "Together with membership of seven, exclusion of all smaller positive lengths gives exactly the least universal positive length.",
+      "definitions": "IsLeast orders all members of the admissible-length set above or equal to seven, so no smaller positive k belongs to that set.",
+      "dependencies": "The target encodes minimality through IsLeast on natural numbers. The fixed TrureTuring theorem uses the same ordering and predicate.",
+      "hypotheses": "The counterexample set for any smaller k must satisfy the very same eventual-fullness premise as in the universal clause.",
+      "nonvacuity": "The archived lower-bound witness has full seventh span and proper sixth span. The pinned theorem supplies the full minimality assertion.",
+      "quantifiers": "For each k with 0 < k < 7, failure of the universal implication yields an S eligible at some positive length and with proper exact k-span.",
+      "scope_and_credit": "The requirement of a minimum comes from Question 2. The archive credits Yu for the lower-bound witness and the fixed TrureTuring theorem for the complete size-three proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "27ff2b6bdc73d051c94cad9e56b47bd9b788fb9130a33a15350edf04bd9861a3",
+  "repository": "lean4human/L4H-20261210-112101-931A-ShitovQ2SizeThreeExactWordLength",
+  "reviewer_operation": "site-review-l7mNTfSHeDb_LaC9nodfVa_CT5AtcqlO3kj4sJV7p9A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Remark 1 defines exact products and linear span. Question 2 asks for the least length that works uniformly for every eligible set. The frozen statement takes complex size three and states the obligations of universality at seven and failure at each smaller positive length. The five anchored clauses jointly cover the exact span, factor domain, local existential witness, universal implication, and sharpness. Each excerpt is literal frozen README text, with a literal corresponding fragment in Target.lean.",
+  "source_digest": "5a1d05710e3e0303aa49c16e67578b688b4f31b58c91c8d6a12fc632a2ac1a84",
+  "target_id": "proposition"
+}
